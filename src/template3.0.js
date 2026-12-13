@@ -162,6 +162,8 @@ let template = {};
 %pghours%
 # Number of hours to search forward from the provided date (default = 12)
 %pgforward_hours%
+# Number of parallel scans (default = 50)
+%pgscans%
 # Number of articles to load per scan (default = 20000)
 %pgstep%
 # Defines the number of seconds after which an overview request is considered stalled (default = 5)
