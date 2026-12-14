@@ -173,11 +173,11 @@ let template = {};
 %pgforward_hours%
 # Number of parallel scans (default = 50)
 %pgscans%
-# Number of articles to load per scan (default = 20000)
+# Number of articles to read per overview request (default = 20000)
 %pgstep%
-# Defines the number of seconds after which an overview request is considered stalled (default = 5)
+# Timeout in seconds for overview requests (default = 5)
 %pgovtimeout%
-# Defines the number of retry attempts when an overview request is stalled (default = 3)
+# Number of retries for overview requests (default = 3)
 %pgovretries%
 # Skip direct search when using best_nzb and a good NZB file has already been found
 %pgskipdir%
@@ -729,7 +729,7 @@ However, the default settings should work good for most conditions.</p>
     <input type="text" value="scans = " hidden/> -->
 </div>
 <hr class="hrr" size="1" noshade="">
-<p>Number of items to load per scan (default = 50000)</p>
+<p>Number of articles to read per overview request (default = 20000)</p>
 <div class="pgStandard"><input type="text" id="pgstep" name="pgstep" value="step = 50000" readonly/>
 <!-- Comment this out for manual parameter input : -->
     <input type="range" step="1000" min="20000" max="100000" value="50000" class="slider" oninput="combine(event);"/>
@@ -739,7 +739,7 @@ However, the default settings should work good for most conditions.</p>
     <input type="text" value="step = " hidden/> -->
 </div>
 <hr class="hrr" size="1" noshade="">
-<p>Defines the number of seconds after which an overview request<br>is considered stalled. (default = 5).</p>
+<p>Timeout in seconds for overview requests (default = 5)</p>
 <div class="pgStandard"><input type="text" id="pgovtimeout" name="pgovtimeout" value="overview_timeout = 5" readonly/>
      <select class="select" onchange="changeValue(event);">
       <option value="overview_timeout = 5"> 5 </option>
@@ -748,7 +748,7 @@ However, the default settings should work good for most conditions.</p>
      </select>
      </div>
 <hr class="hrr" size="1" noshade>
-<p>Defines the number of retry attempts when an overview request<br>is stalled (default = 3)</p>
+<p>Number of retries for overview requests (default = 3) </p>
 <div class="pgStandard"><input type="text" id="pgovretries" name="pgovretries" value="overview_retries = 3" readonly/>
      <select class="select" onchange="changeValue(event);">
       <option value="overview_retries = 3"> 3 </option>
