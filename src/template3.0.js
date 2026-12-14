@@ -164,11 +164,11 @@ let template = {};
 %pgforward_hours%
 # Number of parallel scans (default = 50)
 %pgscans%
-# Number of articles to load per scan (default = 20000)
+# Number of articles to read per overview request (default = 20000)
 %pgstep%
-# Defines the number of seconds after which an overview request is considered stalled (default = 5)
+# Timeout in seconds for overview requests (default = 5)
 %pgovtimeout%
-# Defines the number of retry attempts when an overview request is stalled (default = 3)
+# Number of retries for overview requests (default = 3)
 %pgovretries%
 # Skip direct search when using best_nzb and a good NZB file has already been found
 %pgskipdir%
