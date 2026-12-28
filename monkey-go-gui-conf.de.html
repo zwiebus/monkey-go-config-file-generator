@@ -16,7 +16,7 @@ let template = {};
  template.standard = `[GENERAL]
 # Target for handling nzb files - EXECUTE, SABNZBD, NZBGET or SYNOLOGYDLS
 %pgEXECUTE%
-# Let the monkey choose a category. Values are: off, auto, manual
+# Let the monkey choose a category. Values are: off, auto, manual, default
 %pgcategorize%
 # seconds to wait befor ending/closing the window after success
 %pgsuccess_wait_time%
@@ -153,6 +153,13 @@ let template = {};
 # Use oldest result instead of newest result (default = false)
 %pgoldestresult%
 
+# Settings for the NZBKing search
+[NZBKING]
+# Your NZBKing user name
+%pgkingusername%
+# Your NZBKing password
+%pgkingpassword%
+
 # Settings for the nzb direct search
 [DIRECTSEARCH]
 # Your usenet server host name
@@ -171,7 +178,7 @@ let template = {};
 %pghours%
 # Number of hours to search forward from the provided date (default = 12)
 %pgforward_hours%
-#Number of parallel scans (default = 50)
+# Number of parallel scans (default = 50)
 %pgscans%
 # Number of articles to read per overview request (default = 20000)
 %pgstep%
@@ -268,7 +275,7 @@ a.cat:hover {color:#59B9FF;}
 <a class="monkey" href="https://github.com/Tensai75/nzb-monkey-go" target="_blank" title="Nzb-monkey-Go"></a>
 <a class="dl tobottom" onclick="scrollToBottom();"></a>
 <a class="dl sun" id="changestyle" onclick="changeStyle()"></a>
-<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Webseite auf neue Version prüfen" target="_blank">Version 2.0.33f</a>
+<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Webseite auf neue Version prüfen" target="_blank">Version 2.0.4</a>
 <a href="https://github.com/Tensai75/nzb-monkey-go/wiki/" class="dl button" title="Nzb-monkey-Go Wiki" target="_blank">Online Hilfe (englisch)</a>
 <h2>Nzb-Monkey-Go Config-Datei erstellen</h2>
 <p>Um nur NZB-Dateien zu erstellen und in einen Ordner zu speichern muss lediglich der nzbsavepath <font color="#FF0000">&#9733;</font> unter <span class="cat">EXECUTE</span> angegeben werden. Für eine möglichst erfolgreiche Suche sollte man aber auf jeden Fall die <a class="cat" href="#directsearch">DIREKTSUCHE</a> konfigurieren. Ansonsten wähle die für dein Setup benötigten Werte aus. Bei Eingabefeldern ohne Auswahl und mit Anführungszeichen müssen die Angaben immer zwischen diese eingefügt werden "|".</p>
@@ -296,6 +303,7 @@ a.cat:hover {color:#59B9FF;}
       <option value="categorize = &quot;off&quot;">off</option>
       <option value="categorize = &quot;auto&quot;">auto</option>
       <option value="categorize = &quot;manual&quot;">manual</option>
+      <option value="categorize = &quot;default&quot;">default</option>
      </select>
    </div>
   <hr class="hrl" size="1" noshade>
@@ -658,6 +666,16 @@ a.cat:hover {color:#59B9FF;}
      </div>
  </div>
 <hr class="hrr" size="1" noshade>
+<div id="nzbking" style="display:block;">
+<h1>NZBKing SUCHE</h1>
+<p style="margin-bottom:5px;">In diesem Abschnitt werden die Einstellungen für die NZBKing-Suchmaschine festgelegt.Die NZBKing-Suchmaschine muss im Abschmitt <a class="cat" href="#searchengines">SUCHMASCHINEN</a> aktiviert sein.</p>
+<p>Benutzername Ihres NZBKing Kontos</p>
+<div class="pgStandard"><input type="text" class="large-input" id="pgkingusername" name="pgkingusername" value="username = &quot;&quot;"readonly/><input class="medium-input" id="comb" value="&quot;&quot;" style="margin-left:-318px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="username = " hidden/></div>
+<hr class="hrr" size="1" noshade>
+<p>Ihr NZBKing-Kontopasswort</p>
+<div class="pgStandard"><input type="text" class="large-input" id="pgkingpassword" name="pgkingpassword" value="password = &quot;&quot;" readonly/><input class="medium-input" id="comb" value="&quot;&quot;" style="margin-left:-319px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="password = " hidden/></div>
+<hr class="hrr" size="1" noshade>
+</div>
 <div id="directsearch" style="display:block;">
 <h1>NZB-DIREKTSUCHE</h1>
 <p>Hostname Ihres Usenet-Servers</p>
@@ -971,7 +989,7 @@ function toggleConf() {
    }
 }
 function changeStyle() {
-  let elements = document.querySelectorAll('body, .container , .slider , input , h1 , h2, .cat, a.cat, .help, .arrow, .totop,.tobottom, #pgconfig');
+  let elements = document.querySelectorAll('body, .container , .slider , input , h1 , h2, .cat, a.cat, .help, .arrow, .totop, .tobottom, #pgconfig');
   let changeStyle = document.querySelector("#changestyle");
    for (let i = 0; i < elements.length; i++) {
     elements[i].classList.toggle("light-mode");
