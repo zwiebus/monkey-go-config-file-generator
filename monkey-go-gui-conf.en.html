@@ -16,7 +16,7 @@ let template = {};
  template.standard = `[GENERAL]
 # Target for handling nzb files - EXECUTE, SABNZBD, NZBGET or SYNOLOGYDLS
 %pgEXECUTE%
-# Let the monkey choose a category. Values are: off, auto, manual
+# Let the monkey choose a category. Values are: off, auto, manual, default
 %pgcategorize%
 # seconds to wait befor ending/closing the window after success
 %pgsuccess_wait_time%
@@ -153,6 +153,13 @@ let template = {};
 # Use oldest result instead of newest result (default = false)
 %pgoldestresult%
 
+# Settings for the NZBKing search
+[NZBKING]
+# Your NZBKing user name
+%pgkingusername%
+# Your NZBKing password
+%pgkingpassword%
+
 # Settings for the nzb direct search
 [DIRECTSEARCH]
 # Your usenet server host name
@@ -267,7 +274,7 @@ a.cat:hover {color:#59B9FF;}
 <a class="monkey" href="https://github.com/Tensai75/nzb-monkey-go" target="_blank" title="Nzb-monkey-Go"></a>
 <a class="dl tobottom" onclick="scrollToBottom();"></a>
 <a class="dl sun" id="changestyle" onclick="changeStyle()"></a>
-<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.33f</a>
+<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.4</a>
 <a href="https://github.com/Tensai75/nzb-monkey-go/wiki/" class="dl button" title="Nzb-monkey-Go Wiki" target="_blank">Online Help</a>
 <h2>Create Nzb-Monkey-Go config file</h2>
 <p>To create only NZB files and save them in a folder, simply specify the nzbsavepath <font color="#FF0000">&#9733;</font> under <span class="cat">EXECUTE</span>. For the most successful search, however, you should definitely configure <a class="cat" href="#directsearch">DIRECTSEARCH</a>. Otherwise, select the values required for your setup. For input fields without selections and with quotation marks, the values must always be enclosed in "|".</p>
@@ -296,6 +303,7 @@ a.cat:hover {color:#59B9FF;}
       <option value="categorize = &quot;off&quot;">off</option>
       <option value="categorize = &quot;auto&quot;">car</option>
       <option value="categorize = &quot;manual&quot;">manual</option>
+      <option value="categorize = &quot;default&quot;">default</option>
      </select>
    </div>
   <hr class="hrl" size="1" noshade="">
@@ -658,6 +666,17 @@ a.cat:hover {color:#59B9FF;}
      </div>
  </div>
 <hr class="hrr" size="1" noshade>
+<div id="nzbking" style="display:block;">
+<h1>NZBKing SEARCH</h1>
+<p style="margin-bottom:5px;">
+This section defines the settings for NZBKing search engine. The NZBKing search engine must be activated in the <a class="cat" href="#searchengines">SEARCHENGINES</a></p>
+<p>Defines the username of your NZBKing account</p>
+<div class="pgStandard"><input type="text" class="large-input" id="pgkingusername" name="pgkingusername" value="username = &quot;&quot;"readonly/><input class="medium-input" id="comb" value="&quot;&quot;" style="margin-left:-318px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="username = " hidden/></div>
+<hr class="hrr" size="1" noshade>
+<p>Defines the password of your NZBKing account</p>
+<div class="pgStandard"><input type="text" class="large-input" id="pgkingpassword" name="pgkingpassword" value="password = &quot;&quot;" readonly/><input class="medium-input" id="comb" value="&quot;&quot;" style="margin-left:-319px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="password = " hidden/></div>
+<hr class="hrr" size="1" noshade>
+</div>
 <div id="directsearch" style="display:block;">
 <h1>NZB-DIRECTSEARCH</h1>
 <p>Hostname of your Usenet server</p>
