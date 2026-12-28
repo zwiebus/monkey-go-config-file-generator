@@ -7,7 +7,7 @@ let template = {};
  template.standard = `[GENERAL]
 # Target for handling nzb files - EXECUTE, SABNZBD, NZBGET or SYNOLOGYDLS
 %pgEXECUTE%
-# Let the monkey choose a category. Values are: off, auto, manual
+# Let the monkey choose a category. Values are: off, auto, manual, default
 %pgcategorize%
 # seconds to wait befor ending/closing the window after success
 %pgsuccess_wait_time%
@@ -143,6 +143,13 @@ let template = {};
 %pgsubjectonly%
 # Use oldest result instead of newest result (default = false)
 %pgoldestresult%
+
+# Settings for the NZBKing search
+[NZBKING]
+# Your NZBKing user name
+%pgkingusername%
+# Your NZBKing password
+%pgkingpassword%
 
 # Settings for the nzb direct search
 [DIRECTSEARCH]
