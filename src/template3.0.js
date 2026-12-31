@@ -132,6 +132,16 @@ let template = {};
 # Enable nzb direct search (settings for the nzb direct search required)
 %pgdirectsearch%
 
+#This section defines the settings for the indexer search engines
+[INDEXER]
+# Use date for searching if supported by the indexer (default = false)
+# This will also skip NZBIndex & Binsearch if the date is beyond the retention period of these indexers (400 days)
+%pgusedate%
+# The plus/minus date range to consider when searching by date (in days). 0 will only consider the exact date. (default = 0)
+%pgdaterange%
+# Prompt for multiple results if the indexer returns more than one result (default = false)
+%pgpromptformultipleresults%
+
 # Settings for the easynews search engine
 [EASYNEWS]
 # Your Easynews username
