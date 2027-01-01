@@ -285,7 +285,7 @@ a.cat:hover {color:#59B9FF;}
 <a class="monkey" href="https://github.com/Tensai75/nzb-monkey-go" target="_blank" title="Nzb-monkey-Go"></a>
 <a class="dl tobottom" onclick="scrollToBottom();"></a>
 <a class="dl sun" id="changestyle" onclick="changeStyle()"></a>
-<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Webseite auf neue Version prüfen" target="_blank">Version 2.0.5</a>
+<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Webseite auf neue Version prüfen" target="_blank">Version 2.0.5a</a>
 <a href="https://github.com/Tensai75/nzb-monkey-go/wiki/" class="dl button" title="Nzb-monkey-Go Wiki" target="_blank">Online Hilfe (englisch)</a>
 <h2>Nzb-Monkey-Go Config-Datei erstellen</h2>
 <p>Um nur NZB-Dateien zu erstellen und in einen Ordner zu speichern muss lediglich der nzbsavepath <font color="#FF0000">&#9733;</font> unter <span class="cat">EXECUTE</span> angegeben werden. Für eine möglichst erfolgreiche Suche sollte man aber auf jeden Fall die <a class="cat" href="#directsearch">DIREKTSUCHE</a> konfigurieren. Ansonsten wähle die für dein Setup benötigten Werte aus. Bei Eingabefeldern ohne Auswahl und mit Anführungszeichen müssen die Angaben immer zwischen diese eingefügt werden "|".</p>
@@ -318,6 +318,7 @@ a.cat:hover {color:#59B9FF;}
    </div>
   <hr class="hrl" size="1" noshade>
 <p>Sekunden, die vor dem Beenden/Schließen des Fensters<br>nach erfolgreichem Abschluss gewartet werden sollen</p>
+  <!-- Comment this in for given parameter input :
   <div class="pgStandard">
    <input type="text" id ="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = 3" readonly/>
      <select class="select" onchange="changeValue(event);">
@@ -326,9 +327,12 @@ a.cat:hover {color:#59B9FF;}
       <option value="success_wait_time = 10"> 10 </option>
       <option value="success_wait_time = 15"> 15 </option>
      </select>
-   </div>
+   </div>  -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-118px;width:102px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="success_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade>
 <p>Sekunden, die vor dem Beenden/Schließen des Fensters<br>nach einem Fehler gewartet werden sollen</p>
+<!-- Comment this in for given parameter input :
   <div class="pgStandard">
    <input type="text" id ="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = 10" readonly/>
      <select class="select" onchange="changeValue(event);">
@@ -336,7 +340,9 @@ a.cat:hover {color:#59B9FF;}
       <option value="error_wait_time = 15"> 15 </option>
       <option value="error_wait_time = 20"> 20 </option>
      </select>
-  </div>
+  </div> -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-133px;width:120px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="error_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade>
 <p>Debug-Protokoll in die Datei logfile.txt unter Windows/OSX<br>(im selben Verzeichnis wie nzb-monkey-go) oder in die Datei /tmp/nzb-monkey-go.log unter Linux schreiben</p>
   <div class="pgStandard">
@@ -584,6 +590,40 @@ a.cat:hover {color:#59B9FF;}
 </div>
 </div>
 <hr class="hrl" size="1" noshade>
+<div id="indexer" style="display:block;">
+<h1>INDEXER</h1>
+<p>Datum für die Suche verwenden, sofern dies vom Indexer unterstützt wird (Standard = false)<br>Dadurch werden auch NZBIndex und Binsearch übersprungen, wenn das Datum außerhalb der Aufbewahrungsfrist dieser Indexer (400 Tage) liegt</p>
+  <div class="pgStandard">
+   <input type="text" id="pgusedate" name="pgusedate" value="use_date = true" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="use_date = true">true</option>
+      <option value="use_date = false">false</option>
+     </select>
+   </div>
+<hr class="hrl" size="1" noshade>
+   <p>Der Datumsbereich (in Tagen), der bei der Suche nach Datum berücksichtigt werden soll. Bei 0 wird nur das genaue Datum berücksichtigt. (Standardwert = 0)</p>
+  <div class="pgStandard">
+   <input type="text" id="pgdaterange" name="pgdaterange" value="date_range = 1" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="date_range = 1"> 1 </option>
+      <option value="date_range = 0"> 0 </option>
+      <option value="date_range = 2"> 2 </option>
+      <option value="date_range = 3"> 3 </option>
+      <option value="date_range = 4"> 4 </option>
+      <option value="date_range = 5"> 5 </option>
+     </select>
+   </div>
+<hr class="hrl" size="1" noshade>
+<p>Anzeige mehrerer Ergebnisse, wenn der Indexer mehr als ein Ergebnis zurückgibt (Standard = false)</p>
+  <div class="pgStandard">
+   <input type="text" id="pgpromptformultipleresults" name="pgpromptformultipleresults" value="prompt_for_multiple_results = true" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="prompt_for_multiple_results = true">true</option>
+      <option value="prompt_for_multiple_results = false">false</option>
+     </select>
+   </div>
+ </div>
+<hr class="hrl" size="1" noshade>
 <div id="searchengines" style="display:block;">
 <h1>SUCHMASCHINEN</h1>
 <p style="margin-bottom:5px;">Werte zwischen 0 und 9 festlegen: 0 = deaktiviert, 1-9 = aktiviert, 1-9 sind auch die Reihenfolge, in der die Suchmaschinen verwendet werden. Es sind mehrere Server mit derselben Reihenfolgenummer zulässig</p>
@@ -648,39 +688,6 @@ a.cat:hover {color:#59B9FF;}
     </div>
  </div>
 <hr class="hrl" size="1" noshade>
-<div id="indexer" style="display:block;">
-<h1>INDEXER</h1>
-<p>Datum für die Suche verwenden, sofern dies vom Indexer unterstützt wird (Standard = false)<br>Dadurch werden auch NZBIndex und Binsearch übersprungen, wenn das Datum außerhalb der Aufbewahrungsfrist dieser Indexer (400 Tage) liegt</p>
-  <div class="pgStandard">
-   <input type="text" id="pgusedate" name="pgusedate" value="use_date = true" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="use_date = true">true</option>
-      <option value="use_date = false">false</option>
-     </select>
-   </div>
-<hr class="hrl" size="1" noshade>
-   <p>Der Datumsbereich (in Tagen), der bei der Suche nach Datum berücksichtigt werden soll. Bei 0 wird nur das genaue Datum berücksichtigt. (Standardwert = 0)</p>
-  <div class="pgStandard">
-   <input type="text" id="pgdaterange" name="pgdaterange" value="date_range = 1" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="date_range = 1"> 1 </option>
-      <option value="date_range = 0"> 0 </option>
-      <option value="date_range = 2"> 2 </option>
-      <option value="date_range = 3"> 3 </option>
-      <option value="date_range = 4"> 4 </option>
-      <option value="date_range = 5"> 5 </option>
-     </select>
-   </div>
-<hr class="hrl" size="1" noshade>
-<p>Anzeige mehrerer Ergebnisse, wenn der Indexer mehr als ein Ergebnis zurückgibt (Standard = false)</p>
-  <div class="pgStandard">
-   <input type="text" id="pgpromptformultipleresults" name="pgpromptformultipleresults" value="prompt_for_multiple_results = true" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="prompt_for_multiple_results = true">true</option>
-      <option value="prompt_for_multiple_results = false">false</option>
-     </select>
-   </div>
- </div>
 </div>
 <div class="column">
 <div id="easynews" style="display:block;">
