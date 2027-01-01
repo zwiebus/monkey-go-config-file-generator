@@ -18,7 +18,7 @@
 <a class="monkey" href="https://github.com/Tensai75/nzb-monkey-go" target="_blank" title="Nzb-monkey-Go"></a>
 <a class="dl tobottom" onclick="scrollToBottom();"></a>
 <a class="dl sun" id="changestyle" onclick="changeStyle()"></a>
-<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.5</a>
+<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.5a</a>
 <a href="https://github.com/Tensai75/nzb-monkey-go/wiki/" class="dl button" title="Nzb-monkey-Go Wiki" target="_blank">Online Help</a>
 <h2>Create Nzb-Monkey-Go config file</h2>
 <p>To create only NZB files and save them in a folder, simply specify the nzbsavepath <font color="#FF0000">&#9733;</font> under <span class="cat">EXECUTE</span>. For the most successful search, however, you should definitely configure <a class="cat" href="#directsearch">DIRECTSEARCH</a>. Otherwise, select the values required for your setup. For input fields without selections and with quotation marks, the values must always be enclosed in "|".</p>
@@ -52,25 +52,31 @@
    </div>
   <hr class="hrl" size="1" noshade="">
 <p>Seconds to wait before exiting/closing the window after successful completion</p>
+  <!-- Comment this in for given parameter input :
   <div class="pgStandard">
-   <input type="text" id="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = 3" readonly/>
+   <input type="text" id ="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = 3" readonly/>
      <select class="select" onchange="changeValue(event);">
-      <option value="success_wait_time = 3">3</option>
-      <option value="success_wait_time = 6">6</option>
-      <option value="success_wait_time = 10">10</option>
-      <option value="success_wait_time = 15">15</option>
+      <option value="success_wait_time = 3"> 3 </option>
+      <option value="success_wait_time = 6"> 6 </option>
+      <option value="success_wait_time = 10"> 10 </option>
+      <option value="success_wait_time = 15"> 15 </option>
      </select>
-   </div>
+   </div>  -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-118px;width:102px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="success_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade="">
 <p>Seconds to wait before exiting/closing<br>the window after an error</p>
+<!-- Comment this in for given parameter input :
   <div class="pgStandard">
-   <input type="text" id="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = 10" readonly/>
+   <input type="text" id ="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = 10" readonly/>
      <select class="select" onchange="changeValue(event);">
-      <option value="error_wait_time = 10">10</option>
-      <option value="error_wait_time = 15">15</option>
-      <option value="error_wait_time = 20">20</option>
+      <option value="error_wait_time = 10"> 10 </option>
+      <option value="error_wait_time = 15"> 15 </option>
+      <option value="error_wait_time = 20"> 20 </option>
      </select>
-  </div>
+  </div> -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-133px;width:120px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="error_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade="">
 <p>Write the debug log to the file logfile.txt on Windows/OSX <br>in the same directory as nzb-monkey-go<br>or to the file /tmp/nzb-monkey-go.log on Linux</p>
   <div class="pgStandard">
