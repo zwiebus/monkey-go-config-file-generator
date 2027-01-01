@@ -284,7 +284,7 @@ a.cat:hover {color:#59B9FF;}
 <a class="monkey" href="https://github.com/Tensai75/nzb-monkey-go" target="_blank" title="Nzb-monkey-Go"></a>
 <a class="dl tobottom" onclick="scrollToBottom();"></a>
 <a class="dl sun" id="changestyle" onclick="changeStyle()"></a>
-<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.5</a>
+<a class="dl button" href="https://github.com/zwiebus/monkey-go-config-file-generator/releases/" target="_blank" title="Check for new version" target="_blank">Version 2.0.5a</a>
 <a href="https://github.com/Tensai75/nzb-monkey-go/wiki/" class="dl button" title="Nzb-monkey-Go Wiki" target="_blank">Online Help</a>
 <h2>Create Nzb-Monkey-Go config file</h2>
 <p>To create only NZB files and save them in a folder, simply specify the nzbsavepath <font color="#FF0000">&#9733;</font> under <span class="cat">EXECUTE</span>. For the most successful search, however, you should definitely configure <a class="cat" href="#directsearch">DIRECTSEARCH</a>. Otherwise, select the values required for your setup. For input fields without selections and with quotation marks, the values must always be enclosed in "|".</p>
@@ -318,25 +318,31 @@ a.cat:hover {color:#59B9FF;}
    </div>
   <hr class="hrl" size="1" noshade="">
 <p>Seconds to wait before exiting/closing the window after successful completion</p>
+  <!-- Comment this in for given parameter input :
   <div class="pgStandard">
-   <input type="text" id="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = 3" readonly/>
+   <input type="text" id ="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = 3" readonly/>
      <select class="select" onchange="changeValue(event);">
-      <option value="success_wait_time = 3">3</option>
-      <option value="success_wait_time = 6">6</option>
-      <option value="success_wait_time = 10">10</option>
-      <option value="success_wait_time = 15">15</option>
+      <option value="success_wait_time = 3"> 3 </option>
+      <option value="success_wait_time = 6"> 6 </option>
+      <option value="success_wait_time = 10"> 10 </option>
+      <option value="success_wait_time = 15"> 15 </option>
      </select>
-   </div>
+   </div>  -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgsuccess_wait_time" name="pgsuccess_wait_time" value="success_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-118px;width:102px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="success_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade="">
 <p>Seconds to wait before exiting/closing<br>the window after an error</p>
+<!-- Comment this in for given parameter input :
   <div class="pgStandard">
-   <input type="text" id="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = 10" readonly/>
+   <input type="text" id ="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = 10" readonly/>
      <select class="select" onchange="changeValue(event);">
-      <option value="error_wait_time = 10">10</option>
-      <option value="error_wait_time = 15">15</option>
-      <option value="error_wait_time = 20">20</option>
+      <option value="error_wait_time = 10"> 10 </option>
+      <option value="error_wait_time = 15"> 15 </option>
+      <option value="error_wait_time = 20"> 20 </option>
      </select>
-  </div>
+  </div> -->
+  <!-- Comment this out for given parameter input : -->
+   <div class="pgStandard"><input type="text" id="pgerror_wait_time" name="pgerror_wait_time" value="error_wait_time = " readonly/><input type="text" id="comb" value="" style="margin-left:-133px;width:120px;" oninput="combine(event);" onfocus="setCursor();"/><input type="text" value="error_wait_time = " hidden/></div>
   <hr class="hrl" size="1" noshade="">
 <p>Write the debug log to the file logfile.txt on Windows/OSX <br>in the same directory as nzb-monkey-go<br>or to the file /tmp/nzb-monkey-go.log on Linux</p>
   <div class="pgStandard">
@@ -585,6 +591,40 @@ a.cat:hover {color:#59B9FF;}
 </div>
 </div>
 <hr class="hrl" size="1" noshade="">
+<div id="indexer" style="display:block;">
+<h1>INDEXER</h1>
+<p>Use date for searching if supported by the indexer<br>(default = false)<br>This will also skip NZBIndex & Binsearch if the date is beyond the retention period of these indexers (400 days)</p>
+  <div class="pgStandard">
+   <input type="text" id="pgusedate" name="pgusedate" value="use_date = true" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="use_date = true">true</option>
+      <option value="use_date = false">false</option>
+     </select>
+   </div>
+<hr class="hrl" size="1" noshade>
+   <p>The plus/minus date range to consider when searching by date<br>(in days). 0 will only consider the exact date. (default = 0)</p>
+  <div class="pgStandard">
+   <input type="text" id="pgdaterange" name="pgdaterange" value="date_range = 1" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="date_range = 1"> 1 </option>
+      <option value="date_range = 0"> 0 </option>
+      <option value="date_range = 2"> 2 </option>
+      <option value="date_range = 3"> 3 </option>
+      <option value="date_range = 4"> 4 </option>
+      <option value="date_range = 5"> 5 </option>
+     </select>
+   </div>
+<hr class="hrl" size="1" noshade>
+<p>Prompt for multiple results if the indexer returns more than<br>one result (default = false)</p>
+  <div class="pgStandard">
+   <input type="text" id="pgpromptformultipleresults" name="pgpromptformultipleresults" value="prompt_for_multiple_results = true" readonly/>
+     <select class="select" onchange="changeValue(event);">
+      <option value="prompt_for_multiple_results = true">true</option>
+      <option value="prompt_for_multiple_results = false">false</option>
+     </select>
+   </div>
+ </div>
+<hr class="hrl" size="1" noshade>
 <div id="searchengines" style="display:block;">
 <h1>SEARCHENGINES</h1>
 <p style="margin-bottom:5px;">Set values between 0 and 9: 0 = disabled, 1-9 = enabled, 1-9 also represents the order in which the search engines are used. Multiple servers with the same order number are allowed.</p>
@@ -648,39 +688,6 @@ a.cat:hover {color:#59B9FF;}
     </div>
  </div>
 <hr class="hrl" size="1" noshade>
-<div id="indexer" style="display:block;">
-<h1>INDEXER</h1>
-<p>Use date for searching if supported by the indexer<br>(default = false)<br>This will also skip NZBIndex & Binsearch if the date is beyond the retention period of these indexers (400 days)</p>
-  <div class="pgStandard">
-   <input type="text" id="pgusedate" name="pgusedate" value="use_date = true" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="use_date = true">true</option>
-      <option value="use_date = false">false</option>
-     </select>
-   </div>
-<hr class="hrl" size="1" noshade>
-   <p>The plus/minus date range to consider when searching by date<br>(in days). 0 will only consider the exact date. (default = 0)</p>
-  <div class="pgStandard">
-   <input type="text" id="pgdaterange" name="pgdaterange" value="date_range = 1" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="date_range = 1"> 1 </option>
-      <option value="date_range = 0"> 0 </option>
-      <option value="date_range = 2"> 2 </option>
-      <option value="date_range = 3"> 3 </option>
-      <option value="date_range = 4"> 4 </option>
-      <option value="date_range = 5"> 5 </option>
-     </select>
-   </div>
-<hr class="hrl" size="1" noshade>
-<p>Prompt for multiple results if the indexer returns more than<br>one result (default = false)</p>
-  <div class="pgStandard">
-   <input type="text" id="pgpromptformultipleresults" name="pgpromptformultipleresults" value="prompt_for_multiple_results = true" readonly/>
-     <select class="select" onchange="changeValue(event);">
-      <option value="prompt_for_multiple_results = true">true</option>
-      <option value="prompt_for_multiple_results = false">false</option>
-     </select>
-   </div>
- </div>
 </div>
 <div class="column">
 <div id="easynews" style="display:block;">
